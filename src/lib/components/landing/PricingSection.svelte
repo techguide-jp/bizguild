@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_FEEDBACK_URL } from '$env/static/public';
+	import { PUBLIC_FEEDBACK_URL } from '$app/env/public';
 	import { resolve } from '$app/paths';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';

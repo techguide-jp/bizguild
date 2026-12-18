@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_FEEDBACK_URL } from '$env/static/public';
+	import { PUBLIC_FEEDBACK_URL } from '$app/env/public';
 	import { Button } from '$lib/components/ui/button';
 	import { ExternalLink } from '$lib/components/ui/external-link';
 	import { ExternalLink as ExternalLinkIcon } from 'lucide-svelte';

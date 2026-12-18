@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import * as Card from '$lib/components/ui/card';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import { Badge } from '$lib/components/ui/badge';
@@ -9,7 +9,7 @@
 	import { parseDescription } from '$lib/utils/description';
 	import { Coins, ExternalLink } from 'lucide-svelte';
 
-	const productId = $page.params.productId;
+	const productId = page.params.productId;
 	const product = products.find((p) => p.id === productId) || products[0];
 
 	function formatPrice(): string {
@@ -125,7 +125,7 @@
 					</Card.Header>
 					<Card.Content>
 						<a
-							href={resolve(`/u/${product.owner.slug}`)}
+							href={resolve('/u/[slug]', { slug: product.owner.slug })}
 							class="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent"
 						>
 							<Avatar.Root class="h-12 w-12">

@@ -1,4 +1,4 @@
-// Prisma schema (Prisma@6)
+// Prisma schema (Prisma@7)
 // DB: PostgreSQL
 // 認証: lucia-auth
 
@@ -15,7 +15,6 @@ generator erd {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // ============================================

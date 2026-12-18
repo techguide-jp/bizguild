@@ -126,12 +126,16 @@
 							<Button
 								variant="outline"
 								size="sm"
-								href={resolve(`/app/products/${product.id}/edit`)}
+								href={resolve('/app/products/[id]/edit', { id: product.id })}
 							>
 								<Edit class="mr-1 h-4 w-4" />
 								編集
 							</Button>
-							<Button variant="ghost" size="sm" href={resolve(`/p/${product.id}`)}>
+							<Button
+								variant="ghost"
+								size="sm"
+								href={resolve('/p/[productId]', { productId: product.id })}
+							>
 								<Eye class="mr-1 h-4 w-4" />
 								プレビュー
 							</Button>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Input } from '$lib/components/ui/input';
@@ -9,7 +9,7 @@
 	import { goto } from '$app/navigation';
 	import { CheckCircle } from 'lucide-svelte';
 
-	const inviteCode = $page.params.code;
+	const inviteCode = $derived(page.params.code);
 
 	let name = $state('');
 	let email = $state('');
@@ -31,7 +31,7 @@
 		await new Promise((r) => setTimeout(r, 1000));
 
 		toast.success('登録が完了しました。審査フォームへ進みます。');
-		goto(resolve('/screening'));
+		goto(resolve('/(auth)/screening'));
 	}
 </script>
 
@@ -103,7 +103,7 @@
 			</form>
 		</Card.Content>
 		<Card.Footer class="flex flex-col gap-2 text-center text-sm">
-			<a href={resolve('/login')} class="text-primary hover:underline">
+			<a href={resolve('/(auth)/login')} class="text-primary hover:underline">
 				既にアカウントをお持ちの方はこちら
 			</a>
 		</Card.Footer>

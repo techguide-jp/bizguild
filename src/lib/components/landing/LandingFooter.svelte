@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_FEEDBACK_URL } from '$env/static/public';
+	import { PUBLIC_FEEDBACK_URL } from '$app/env/public';
 	import { ExternalLink } from '$lib/components/ui/external-link';
 	import { resolve } from '$app/paths';
 	const currentYear = new Date().getFullYear();

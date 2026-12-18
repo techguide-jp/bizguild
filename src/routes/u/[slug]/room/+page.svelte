@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import * as Avatar from '$lib/components/ui/avatar';
@@ -8,7 +8,7 @@
 	import { users, boards } from '$lib/mock';
 	import { ArrowLeft, Quote } from 'lucide-svelte';
 
-	const slug = $page.params.slug;
+	const slug = page.params.slug;
 	const user = users.find((u) => u.slug === slug) || users[0];
 	const board = boards[0]; // モックでは最初のボードを使用
 
@@ -52,7 +52,10 @@
 		{#if board && board.items.length > 0}
 			<div class="space-y-6">
 				{#each board.items as item (item.product.id)}
-					<a href={resolve(`/r/${slug}-${item.product.id}`)} class="group block">
+					<a
+						href={resolve('/r/[refCode]', { refCode: `${slug}-${item.product.id}` })}
+						class="group block"
+					>
 						<Card.Root
 							class="shadow-soft group-hover:shadow-soft-lg overflow-hidden transition-all group-hover:-translate-y-0.5"
 						>

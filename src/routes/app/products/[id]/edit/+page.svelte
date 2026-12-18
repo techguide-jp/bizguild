@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { PageHeader } from '$lib/components/layout';
 	import * as Card from '$lib/components/ui/card';
@@ -14,7 +14,7 @@
 	import { products } from '$lib/mock';
 	import { Package, Eye, Save, Trash2 } from 'lucide-svelte';
 
-	const productId = $page.params.id;
+	const productId = $derived(page.params.id);
 	const product = products.find((p) => p.id === productId) || products[0];
 
 	let title = $state(product.title);
@@ -82,7 +82,7 @@
 				<Save class="mr-2 h-4 w-4" />
 				下書き保存
 			</Button>
-			<Button variant="ghost" href={resolve(`/p/${product.id}`)}>
+			<Button variant="ghost" href={resolve('/p/[productId]', { productId: product.id })}>
 				<Eye class="mr-2 h-4 w-4" />
 				プレビュー
 			</Button>

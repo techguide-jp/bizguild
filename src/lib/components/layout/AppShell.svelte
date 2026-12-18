@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { cn } from '$lib/utils';
 	import * as Sheet from '$lib/components/ui/sheet';
 	import { Button } from '$lib/components/ui/button';
@@ -18,7 +18,7 @@
 
 	// ページ遷移時にサイドバーを閉じる
 	$effect(() => {
-		void $page.url.pathname; // ページ遷移を監視
+		void page.url.pathname; // ページ遷移を監視
 		sidebarOpen = false;
 	});
 </script>

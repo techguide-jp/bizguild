@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import * as Card from '$lib/components/ui/card';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import { Badge } from '$lib/components/ui/badge';
@@ -9,7 +9,7 @@
 	import InquiryDialog from '$lib/components/InquiryDialog.svelte';
 	import { ExternalLink } from 'lucide-svelte';
 
-	const refCode = $page.params.refCode ?? '';
+	const refCode = page.params.refCode ?? '';
 
 	// refCodeからフロント（紹介者）と商品を解析
 	// 形式: {userSlug}-{productId}
@@ -141,7 +141,7 @@
 						<Card.Content>
 							{#if product.providerVisibility === 'FULL'}
 								<a
-									href={resolve(`/u/${product.owner.slug}`)}
+									href={resolve('/u/[slug]', { slug: product.owner.slug })}
 									class="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent"
 								>
 									<Avatar.Root class="h-12 w-12">
@@ -171,7 +171,7 @@
 					</Card.Header>
 					<Card.Content>
 						<a
-							href={resolve(`/u/${frontUser.slug}`)}
+							href={resolve('/u/[slug]', { slug: frontUser.slug })}
 							class="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent"
 						>
 							<Avatar.Root class="h-12 w-12">

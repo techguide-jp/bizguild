@@ -27,7 +27,7 @@
 		await new Promise((r) => setTimeout(r, 1000));
 
 		toast.success('登録が完了しました。審査フォームへ進みます。');
-		goto(resolve('/screening'));
+		goto(resolve('/(auth)/screening'));
 	}
 </script>
 
@@ -94,7 +94,7 @@
 			</form>
 		</Card.Content>
 		<Card.Footer class="flex flex-col gap-2 text-center text-sm">
-			<a href={resolve('/login')} class="text-primary hover:underline">
+			<a href={resolve('/(auth)/login')} class="text-primary hover:underline">
 				既にアカウントをお持ちの方はこちら
 			</a>
 		</Card.Footer>

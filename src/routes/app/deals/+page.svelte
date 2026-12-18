@@ -82,7 +82,7 @@
 		{#if filteredDeals().length > 0}
 			<div class="space-y-4">
 				{#each filteredDeals() as deal (deal.id)}
-					<a href={resolve(`/app/deals/${deal.id}`)} class="block">
+					<a href={resolve('/app/deals/[id]', { id: deal.id })} class="block">
 						<Card.Root class="transition-colors hover:bg-accent/50">
 							<Card.Header class="pb-2">
 								<div class="flex items-start justify-between">
