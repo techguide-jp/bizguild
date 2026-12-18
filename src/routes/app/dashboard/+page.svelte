@@ -170,7 +170,7 @@
 						<div class="space-y-4">
 							{#each activeDealsData as deal (deal.id)}
 								<a
-									href={resolve(`/app/deals/${deal.id}`)}
+									href={resolve('/app/deals/[id]', { id: deal.id })}
 									class="block rounded-lg border p-3 transition-colors hover:bg-accent"
 								>
 									<div class="flex items-center justify-between gap-4">
@@ -243,7 +243,7 @@
 							{#each newFromFollowing as item, i (i)}
 								{#if item.product}
 									<a
-										href={resolve(`/p/${item.product.id}`)}
+										href={resolve('/p/[productId]', { productId: item.product.id })}
 										class="flex gap-3 rounded-lg border p-3 transition-colors hover:bg-accent"
 									>
 										{#if item.product.images[0]}
@@ -304,7 +304,7 @@
 						<div class="space-y-4">
 							{#each recommendedProducts as product (product.id)}
 								<a
-									href={resolve(`/p/${product.id}`)}
+									href={resolve('/p/[productId]', { productId: product.id })}
 									class="flex gap-3 rounded-lg border p-3 transition-colors hover:bg-accent"
 								>
 									{#if product.images[0]}
@@ -368,7 +368,7 @@
 					<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{#each bookmarkedProducts.slice(0, 3) as product (product.id)}
 							<a
-								href={resolve(`/p/${product.id}`)}
+								href={resolve('/p/[productId]', { productId: product.id })}
 								class="flex gap-3 rounded-lg border p-3 transition-colors hover:bg-accent"
 							>
 								{#if product.images[0]}

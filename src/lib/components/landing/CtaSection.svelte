@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_FEEDBACK_URL } from '$env/static/public';
+	import { PUBLIC_FEEDBACK_URL } from '$app/env/public';
 	import { Button } from '$lib/components/ui/button';
 	import { ArrowRight, Sparkles, ExternalLink } from 'lucide-svelte';
 	import { resolve } from '$app/paths';

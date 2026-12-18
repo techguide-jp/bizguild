@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import * as Card from '$lib/components/ui/card';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import { Badge } from '$lib/components/ui/badge';
 	import { deals, STAGE_LABELS, type DealStage } from '$lib/mock';
 	import { CheckCircle, Circle, Clock, Users, ListTodo, MessageSquare } from 'lucide-svelte';
 
-	const token = $page.params.token;
+	const token = page.params.token;
 
 	// トークンからdealを検索
 	const deal = deals.find((d) => d.shareToken === token) || deals[0];

@@ -79,7 +79,7 @@
 										<div class="grid gap-2 sm:grid-cols-2">
 											{#each getLatestProducts(user.id) as product (product.id)}
 												<a
-													href={resolve(`/p/${product.id}`)}
+													href={resolve('/p/[productId]', { productId: product.id })}
 													class="flex items-center gap-2 rounded-lg border p-2 transition-colors hover:bg-accent"
 												>
 													{#if product.images[0]}

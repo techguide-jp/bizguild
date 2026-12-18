@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { PageHeader } from '$lib/components/layout';
 	import * as Card from '$lib/components/ui/card';
 	import * as Tabs from '$lib/components/ui/tabs';
@@ -25,7 +25,7 @@
 		EyeOff
 	} from 'lucide-svelte';
 
-	const dealId = $page.params.id;
+	const dealId = $derived(page.params.id);
 	const deal = deals.find((d) => d.id === dealId) || deals[0];
 
 	let activeTab = $state('tasks');

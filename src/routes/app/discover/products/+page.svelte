@@ -144,7 +144,7 @@
 
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each filteredProducts() as product (product.id)}
-			<a href={resolve(`/p/${product.id}`)} class="group block">
+			<a href={resolve('/p/[productId]', { productId: product.id })} class="group block">
 				<Card.Root
 					class="shadow-soft group-hover:shadow-soft-lg h-full overflow-hidden transition-all group-hover:-translate-y-1"
 				>

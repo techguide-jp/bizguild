@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import * as Avatar from '$lib/components/ui/avatar';
@@ -9,7 +9,7 @@
 	import { users, products } from '$lib/mock';
 	import { Heart } from 'lucide-svelte';
 
-	const slug = $page.params.slug;
+	const slug = page.params.slug;
 	const user = users.find((u) => u.slug === slug) || users[0];
 	const userProducts = products.filter((p) => p.owner.id === user.id && p.status === 'PUBLISHED');
 
@@ -64,7 +64,7 @@
 		{#if userProducts.length > 0}
 			<div class="grid gap-6 sm:grid-cols-2">
 				{#each userProducts as product (product.id)}
-					<a href={resolve(`/p/${product.id}`)} class="group block">
+					<a href={resolve('/p/[productId]', { productId: product.id })} class="group block">
 						<Card.Root
 							class="shadow-soft group-hover:shadow-soft-lg h-full overflow-hidden transition-all group-hover:-translate-y-1"
 						>

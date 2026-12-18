@@ -1,6 +1,6 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { fail } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { PRICING_PASSWORD } from '$app/env/private';
 import type { Actions, PageServerLoad } from './$types';
 
 const pricingCookieName = 'bizguild_pricing_unlocked';
@@ -15,7 +15,7 @@ export const actions: Actions = {
 	unlockPricing: async ({ request, cookies }) => {
 		const formData = await request.formData();
 		const password = String(formData.get('password') ?? '');
-		const expected = (env.PRICING_PASSWORD ?? '').trim();
+		const expected = (PRICING_PASSWORD ?? '').trim();
 
 		if (!expected || password !== expected) {
 			return fail(400, {

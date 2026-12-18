@@ -90,7 +90,7 @@
 
 			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each filteredProducts as product (product.id)}
-					<a href={resolve(`/p/${product.id}`)} class="group block">
+					<a href={resolve('/p/[productId]', { productId: product.id })} class="group block">
 						<Card.Root
 							class="shadow-soft group-hover:shadow-soft-lg h-full overflow-hidden transition-all group-hover:-translate-y-1"
 						>
@@ -137,7 +137,7 @@
 
 			<div class="space-y-4">
 				{#each filteredUsers as user (user.id)}
-					<a href={resolve(`/u/${user.slug}`)} class="group block">
+					<a href={resolve('/u/[slug]', { slug: user.slug })} class="group block">
 						<Card.Root
 							class="shadow-soft group-hover:shadow-soft-lg transition-all group-hover:-translate-y-0.5"
 						>

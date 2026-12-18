@@ -101,7 +101,7 @@
 								<div class="mt-4 flex items-center gap-2 rounded-lg bg-muted/50 p-2">
 									<span class="text-xs text-muted-foreground">関連商品:</span>
 									<a
-										href={resolve(`/p/${inquiry.sourceProduct.id}`)}
+										href={resolve('/p/[productId]', { productId: inquiry.sourceProduct.id })}
 										class="flex items-center gap-1 text-sm text-primary hover:underline"
 									>
 										{inquiry.sourceProduct.title}

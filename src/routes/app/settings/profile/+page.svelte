@@ -36,7 +36,7 @@
 <div class="p-6">
 	<PageHeader title="プロフィール設定" description="あなたの情報を編集します" icon={User}>
 		{#snippet actions()}
-			<Button variant="outline" href={resolve(`/u/${currentUser.slug}`)}>
+			<Button variant="outline" href={resolve('/u/[slug]', { slug: currentUser.slug })}>
 				<ExternalLink class="mr-2 h-4 w-4" />
 				公開ページを見る
 			</Button>

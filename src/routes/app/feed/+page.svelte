@@ -69,7 +69,10 @@
 							</Avatar.Root>
 							<div class="flex-1">
 								<div class="flex items-center gap-2">
-									<a href={resolve(`/u/${item.user.slug}`)} class="font-medium hover:underline">
+									<a
+										href={resolve('/u/[slug]', { slug: item.user.slug })}
+										class="font-medium hover:underline"
+									>
 										{item.user.name}
 									</a>
 									<Badge variant="outline" class="gap-1 {typeInfo.color}">
@@ -85,7 +88,7 @@
 						{#if item.product}
 							<div class="mt-4">
 								<a
-									href={resolve(`/p/${item.product.id}`)}
+									href={resolve('/p/[productId]', { productId: item.product.id })}
 									class="flex gap-4 rounded-lg border p-3 transition-colors hover:bg-accent"
 								>
 									{#if item.product.images[0]}
@@ -120,7 +123,7 @@
 						{:else if item.type === 'ROOM_UPDATE'}
 							<div class="mt-4">
 								<a
-									href={resolve(`/u/${item.user.slug}/room`)}
+									href={resolve('/u/[slug]/room', { slug: item.user.slug })}
 									class="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-accent"
 								>
 									<div class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100">

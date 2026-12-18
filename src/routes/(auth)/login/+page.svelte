@@ -70,7 +70,7 @@
 			</form>
 		</Card.Content>
 		<Card.Footer class="flex flex-col gap-2 text-center text-sm">
-			<a href={resolve('/register')} class="text-primary hover:underline">
+			<a href={resolve('/(auth)/register')} class="text-primary hover:underline">
 				アカウントをお持ちでない方はこちら
 			</a>
 		</Card.Footer>

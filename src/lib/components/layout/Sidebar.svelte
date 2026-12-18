@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import type { RouteId } from '$app/types';
 	import { cn } from '$lib/utils';
@@ -77,7 +77,7 @@
 	] satisfies readonly NavItem[];
 
 	function isActive(href: string): boolean {
-		return $page.url.pathname === href || $page.url.pathname.startsWith(href + '/');
+		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	}
 
 	function handleModeToggle() {
@@ -220,7 +220,7 @@
 	<!-- User -->
 	<div class="border-t p-4">
 		<a
-			href={resolve(`/u/${currentUser.slug}`)}
+			href={resolve('/u/[slug]', { slug: currentUser.slug })}
 			class="flex items-center gap-3 rounded-xl p-2.5 transition-all hover:bg-accent"
 		>
 			<Avatar.Root class="h-9 w-9 ring-2 ring-primary/20">
